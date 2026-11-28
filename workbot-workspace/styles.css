@@ -1,0 +1,125 @@
+/* 极简待办清单 — styles.css（窗口2）
+   约定：ID todo-form / todo-input / todo-count / todo-list；
+   类名 todo-text / is-complete；不新增 ID 或类名钩子。 */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #222;
+  background: #fff;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* 标题与计数：不带删除线 */
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 12px;
+}
+
+#todo-count {
+  margin: 0 0 12px;
+  color: #555;
+}
+
+/* 表单：可换行，窄屏不溢出 */
+#todo-form {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+#todo-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 10px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #999;
+  border-radius: 4px;
+}
+
+button {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  font: inherit;
+  color: #fff;
+  background: #333;
+  border: 1px solid #333;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* 可见的焦点样式：输入框与按钮（含列表内的复选框/删除按钮） */
+#todo-input:focus-visible,
+button:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+}
+
+/* 列表 */
+#todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#todo-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+#todo-list input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+}
+
+/* 待办正文：长文本可换行，不撑破布局 */
+.todo-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* 完成态：仅完成项正文带删除线 */
+.is-complete .todo-text {
+  text-decoration: line-through;
+  color: #777;
+}
+
+/* 窄屏（320px）：表单换行，内边距收窄，不横向溢出 */
+@media (max-width: 360px) {
+  body {
+    padding: 12px;
+  }
+
+  #todo-form {
+    flex-wrap: wrap;
+  }
+
+  #todo-input {
+    flex-basis: 100%;
+  }
+}

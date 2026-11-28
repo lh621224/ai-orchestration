@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>待办清单</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>待办清单</h1>
+    <p id="todo-count">未完成 0 条</p>
+    <form id="todo-form">
+      <input id="todo-input" type="text" placeholder="输入待办事项" aria-label="待办事项" autocomplete="off">
+      <button type="submit">添加</button>
+    </form>
+    <ul id="todo-list"></ul>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
