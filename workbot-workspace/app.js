@@ -24,6 +24,16 @@
       Math.floor(Math.random() * 1000000000).toString(36);
   }
 
+  // 生成一个不在 usedIds 中的唯一 ID：极端情况下（随机碰撞）重试，
+  // 直到不重复为止。usedIds 为已保留的 ID 数组。
+  function generateUniqueId(usedIds) {
+    var id = generateId();
+    while (usedIds.indexOf(id) !== -1) {
+      id = generateId();
+    }
+    return id;
+  }
+
   function showStorageError(message) {
     var banner = document.getElementById('storage-error');
     if (!banner) {
@@ -60,12 +70,23 @@
       return [];
     }
     // 只接受结构合法的条目；非法条目丢弃，不让坏数据阻断启动。
-    return parsed.filter(function (item) {
+    var valid = parsed.filter(function (item) {
       return item && typeof item.id === 'string' && item.id !== '' &&
         typeof item.text === 'string' && typeof item.done === 'boolean';
     }).map(function (item) {
       return { id: item.id, text: item.text, done: item.done };
     });
+    // 重复 ID 去重：第一次出现的 ID 保持不变；重复出现的后一条及
+    // 之后的记录重新分配新的唯一 ID，保留其正文、顺序和完成状态。
+    // 新 ID 必须与所有已保留的 ID 都不重复。
+    var seenIds = [];
+    valid.forEach(function (item) {
+      if (seenIds.indexOf(item.id) !== -1) {
+        item.id = generateUniqueId(seenIds);
+      }
+      seenIds.push(item.id);
+    });
+    return valid;
   }
 
   function saveTodos() {
@@ -158,7 +179,11 @@
     if (text === '') {
       return false;
     }
-    todos.push({ id: generateId(), text: text, done: false });
+    // 新增时也校验生成的 ID 不与现有记录重复，极端情况下重试。
+    var existingIds = todos.map(function (todo) {
+      return todo.id;
+    });
+    todos.push({ id: generateUniqueId(existingIds), text: text, done: false });
     refresh();
     return true;
   }
